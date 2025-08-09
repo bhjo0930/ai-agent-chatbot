@@ -1,0 +1,156 @@
+cursor-agent -h
+Usage: cursor-agent [options] [command]
+
+Cursor Agent
+
+Options:
+  -v, --version             Output the version number
+  -a, --api-key <key>       API key for authentication (can also use CURSOR_API_KEY env
+                            var)
+  -p, --print               Print responses to console (for scripts or non-interactive
+                            use). Has access to all tools, including write and bash.
+                            (default: false)
+  --output-format <format>  Output format (only works with --print): text | json |
+                            stream-json (default: "stream-json")
+  --fullscreen              Enable fullscreen mode (default: false)
+  --resume [chatId]         Resume a chat session. (default: false)
+  -m, --model <model>       Model to use (e.g., gpt-5, sonnet-4, sonnet-4-thinking)
+  -f, --force               Force allow commands unless explicitly denied (default: false)
+  -h, --help                Display help for command
+
+Commands:
+  login                     Authenticate with Cursor
+  logout                    Sign out and clear stored authentication
+  status                    Check authentication status
+  update|upgrade            Update Cursor Agent to the latest version
+  ls                        Resume a chat session
+  resume                    Resume the latest chat session
+  help [command]            Display help for command
+claude -h
+Usage: claude [options] [command] [prompt]
+
+Claude Code - starts an interactive session by default, use -p/--print for non-interactive
+output
+
+Arguments:
+  prompt                           Your prompt
+
+Options:
+  -d, --debug                      Enable debug mode
+  --verbose                        Override verbose mode setting from config
+  -p, --print                      Print response and exit (useful for pipes)
+  --output-format <format>         Output format (only works with --print): "text"
+                                   (default), "json" (single result), or "stream-json"
+                                   (realtime streaming) (choices: "text", "json",
+                                   "stream-json")
+  --input-format <format>          Input format (only works with --print): "text"
+                                   (default), or "stream-json" (realtime streaming input)
+                                   (choices: "text", "stream-json")
+  --mcp-debug                      [DEPRECATED. Use --debug instead] Enable MCP debug mode
+                                   (shows MCP server errors)
+  --dangerously-skip-permissions   Bypass all permission checks. Recommended only for
+                                   sandboxes with no internet access.
+  --allowedTools <tools...>        Comma or space-separated list of tool names to allow
+                                   (e.g. "Bash(git:*) Edit")
+  --disallowedTools <tools...>     Comma or space-separated list of tool names to deny
+                                   (e.g. "Bash(git:*) Edit")
+  --mcp-config <file or string>    Load MCP servers from a JSON file or string
+  --append-system-prompt <prompt>  Append a system prompt to the default system prompt
+  --permission-mode <mode>         Permission mode to use for the session (choices:
+                                   "acceptEdits", "bypassPermissions", "default", "plan")
+  -c, --continue                   Continue the most recent conversation
+  -r, --resume [sessionId]         Resume a conversation - provide a session ID or
+                                   interactively select a conversation to resume
+  --model <model>                  Model for the current session. Provide an alias for the
+                                   latest model (e.g. 'sonnet' or 'opus') or a model's
+                                   full name (e.g. 'claude-sonnet-4-20250514').
+  --fallback-model <model>         Enable automatic fallback to specified model when
+                                   default model is overloaded (only works with --print)
+  --settings <file-or-json>        Path to a settings JSON file or a JSON string to load
+                                   additional settings from
+  --add-dir <directories...>       Additional directories to allow tool access to
+  --ide                            Automatically connect to IDE on startup if exactly one
+                                   valid IDE is available
+  --strict-mcp-config              Only use MCP servers from --mcp-config, ignoring all
+                                   other MCP configurations
+  --session-id <uuid>              Use a specific session ID for the conversation (must be
+                                   a valid UUID)
+  -v, --version                    Output the version number
+  -h, --help                       Display help for command
+
+Commands:
+  config                           Manage configuration (eg. claude config set -g theme
+                                   dark)
+  mcp                              Configure and manage MCP servers
+  migrate-installer                Migrate from global npm installation to local
+                                   installation
+  setup-token                      Set up a long-lived authentication token (requires
+                                   Claude subscription)
+  doctor                           Check the health of your Claude Code auto-updater
+  update                           Check for updates and install if available
+  install [options] [target]       Install Claude Code native build. Use [target] to
+                                   specify version (stable, latest, or specific version)
+gemini -h
+gemini [options]
+
+Gemini CLI - Launch an interactive CLI, use -p/--prompt for non-interactive mode
+
+Options:
+  -m, --model                                 Model                                [string]
+  -p, --prompt                                Prompt. Appended to input on stdin (if any).
+                                                                                   [string]
+  -i, --prompt-interactive                    Execute the provided prompt and continue in
+                                              interactive mode                     [string]
+  -s, --sandbox                               Run in sandbox?                     [boolean]
+      --sandbox-image                         Sandbox image URI.                   [string]
+  -d, --debug                                 Run in debug mode? [boolean] [default: false]
+  -a, --all-files                             Include ALL files in context?
+                                                                 [boolean] [default: false]
+      --all_files                             Include ALL files in context?
+        [deprecated: Use --all-files instead. We will be removing --all_files in the coming
+                                                         weeks.] [boolean] [default: false]
+      --show-memory-usage                     Show memory usage in status bar
+                                                                 [boolean] [default: false]
+      --show_memory_usage                     Show memory usage in status bar
+   [deprecated: Use --show-memory-usage instead. We will be removing --show_memory_usage in
+                                              the coming weeks.] [boolean] [default: false]
+  -y, --yolo                                  Automatically accept all actions (aka YOLO
+                                              mode, see
+                                              https://www.youtube.com/watch?v=xvFZjo5PgG0
+                                              for more details)? [boolean] [default: false]
+      --telemetry                             Enable telemetry? This flag specifically
+                                              controls if telemetry is sent. Other
+                                              --telemetry-* flags set specific values but
+                                              do not enable telemetry on their own.
+                                                                                  [boolean]
+      --telemetry-target                      Set the telemetry target (local or gcp).
+                                              Overrides settings files.
+                                                         [string] [choices: "local", "gcp"]
+      --telemetry-otlp-endpoint               Set the OTLP endpoint for telemetry.
+                                              Overrides environment variables and settings
+                                              files.                               [string]
+      --telemetry-log-prompts                 Enable or disable logging of user prompts for
+                                              telemetry. Overrides settings files.[boolean]
+      --telemetry-outfile                     Redirect all telemetry output to the
+                                              specified file.                      [string]
+  -c, --checkpointing                         Enables checkpointing of file edits
+                                                                 [boolean] [default: false]
+      --experimental-acp                      Starts the agent in ACP mode        [boolean]
+      --allowed-mcp-server-names              Allowed MCP server names              [array]
+  -e, --extensions                            A list of extensions to use. If not provided,
+                                              all extensions are used.              [array]
+  -l, --list-extensions                       List all available extensions and exit.
+                                                                                  [boolean]
+      --ide-mode-feature                      Run in IDE mode?                    [boolean]
+      --proxy                                 Proxy for gemini client, like
+                                              schema://user:password@host:port     [string]
+      --include-directories                   Additional directories to include in the
+                                              workspace (comma-separated or multiple
+                                              --include-directories)                [array]
+      --load-memory-from-include-directories  If true, when refreshing memory, GEMINI.md
+                                              files should be loaded from all directories
+                                              that are added. If false, GEMINI.md files
+                                              should only be loaded from the primary
+                                              working directory. [boolean] [default: false]
+  -v, --version                               Show version number                 [boolean]
+  -h, --help                                  Show help                           [boolean]
